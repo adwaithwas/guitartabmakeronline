@@ -1,0 +1,292 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+
+const faqSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I write guitar tabs using this online editor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can write tabs by using the interactive virtual guitar neck at the bottom of the workspace screen, or by typing directly using your keyboard! Click frets on any of the 6 strings on the neck to instantly insert fret numbers. Alternatively, use your arrow keys to navigate the cells and press numbers 0-9 to input notes manually."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it cost anything or require registration?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No! Guitar Tab Maker Online is 100% free and does not require account creation, logins, or software installation. Everything is optimized to run natively in your web browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export my tabs as PDF or image files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! The application includes custom export utilities. Click 'Export PNG' to instantly compile and download a clean, high-resolution graphic score. Alternatively, use your browser's print function (Ctrl+P or Cmd+P) to format, preview, and print/save a perfectly scaled, professional A4 PDF sheet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my songs saved automatically?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! Every single adjustment, note, title, tuning, and lyric line is synchronized instantly to your browser's local storage database (localStorage). This means you can close your tab, shut down your computer, and return later without losing a single fret entry!"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a guitar tab maker online free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! Our free guitar tab creator is completely online and free to use. You can access our guitar tab maker online free of charge without any account creation or downloads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use this as a guitar tab maker from audio or guitar tab Generator from MP3?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Currently, our tool focuses on manual transcription and does not act as an automatic guitar tab maker from audio or guitar tab Generator from MP3. If you are looking for a guitar tab creator from audio, you will need a specialized transcription service. However, our manual editor is fast and easy to use once you figure out the notes!"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this guitar tab creator app allow exporting a guitar tab maker online pdf?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, our guitar tab creator app features a robust export system. You can generate a guitar tab maker online pdf easily by using your browser's print function, creating clean, professional-looking scores."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a guitar tab maker with playback?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Absolutely! Our tool is a fully featured guitar tab maker with playback. You can listen to the guitar tab online in real-time as you compose, using built-in high-quality synthesizers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you use a guitar tab generator AI or guitar tab creator AI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We prioritize giving musicians full control over their transcriptions, so we do not use a guitar tab generator AI or guitar tab creator AI. Our platform is designed for songwriters who want to manually craft their own tabs with precision."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you provide a guitar tab template?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes! When you open our workspace, you are greeted with a standard 6-string guitar tab template that is ready to be filled with your notes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a guitar tab creator free download?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no need for a guitar tab creator free download! Our tool is a web application, meaning it runs entirely in your browser without requiring you to download or install any heavy software."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this a public guitar tab creator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, this is a public guitar tab creator available to anyone with an internet connection. You can start creating your guitar tab online immediately with no paywalls or restrictions."
+      }
+    }
+  ]
+});
+---
+
+<Layout 
+  title="FAQ & User Guide | Guitar Tab Maker Online"
+  description="Learn keyboard shortcuts, custom guitar tunings, metronome details, and advanced export tips to write guitar sheet music quickly."
+  canonicalPath="/faq"
+  schemaJson={faqSchema}
+>
+  <Navbar />
+
+  <!-- Main Content Container -->
+  <main class="mx-auto max-w-4xl px-4 py-16 sm:py-24 lg:py-28 relative z-10 flex-grow">
+    <!-- Header -->
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <h1 class="text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight sm:text-5xl">
+        User Guide & FAQ
+      </h1>
+      <p class="mt-4 text-sm text-zinc-600 dark:text-zinc-400">
+        Everything you need to know to write, export, and manage your tab scores.
+      </p>
+    </div>
+
+    <!-- Keyboard Shortcuts Reference -->
+    <section class="mb-20">
+      <h2 class="text-xl font-bold text-zinc-900 dark:text-white mb-6 border-b border-zinc-200 dark:border-zinc-900 pb-3 flex items-center gap-2">
+        <svg class="h-5 w-5 text-blue-500 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+        </svg>
+        Keyboard Shortcuts
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Navigation -->
+        <div class="rounded-xl border border-zinc-200 bg-zinc-50 dark:border-zinc-900 dark:bg-zinc-950/40 p-5">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-900 dark:text-zinc-300 mb-3.5">Editor Navigation</h3>
+          <ul class="flex flex-col gap-3 text-xs text-zinc-600 dark:text-zinc-400 font-mono">
+            <li class="flex justify-between items-center">
+              <span>Move Cursor</span>
+              <span class="flex gap-1">
+                <kbd class="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200 text-zinc-600 dark:bg-zinc-900 dark:border-zinc-800 text-[10px] dark:text-zinc-200">←</kbd>
+                <kbd class="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200 text-zinc-600 dark:bg-zinc-900 dark:border-zinc-800 text-[10px] dark:text-zinc-200">→</kbd>
+              </span>
+            </li>
+            <li class="flex justify-between items-center">
+              <span>Change String</span>
+              <span class="flex gap-1">
+                <kbd class="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200 text-zinc-600 dark:bg-zinc-900 dark:border-zinc-800 text-[10px] dark:text-zinc-200">↑</kbd>
+                <kbd class="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200 text-zinc-600 dark:bg-zinc-900 dark:border-zinc-800 text-[10px] dark:text-zinc-200">↓</kbd>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Note Editing -->
+        <div class="rounded-xl border border-zinc-200 bg-zinc-50 dark:border-zinc-900 dark:bg-zinc-950/40 p-5">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-900 dark:text-zinc-300 mb-3.5">Note Editing</h3>
+          <ul class="flex flex-col gap-3 text-xs text-zinc-600 dark:text-zinc-400 font-mono">
+            <li class="flex justify-between items-center">
+              <span>Input Fret Note</span>
+              <kbd class="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200 text-zinc-600 dark:bg-zinc-900 dark:border-zinc-800 text-[10px] dark:text-zinc-200">0 - 9</kbd>
+            </li>
+            <li class="flex justify-between items-center">
+              <span>Delete Note</span>
+              <span class="flex gap-1">
+                <kbd class="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200 text-zinc-600 dark:bg-zinc-900 dark:border-zinc-800 text-[10px] dark:text-zinc-200">Backspace</kbd>
+                <kbd class="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200 text-zinc-600 dark:bg-zinc-900 dark:border-zinc-800 text-[10px] dark:text-zinc-200">Delete</kbd>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ accordion questions -->
+    <section class="space-y-6">
+      <h2 class="text-xl font-bold text-zinc-900 dark:text-white mb-6 border-b border-zinc-200 dark:border-zinc-900 pb-3 flex items-center gap-2">
+        <svg class="h-5 w-5 text-indigo-500 dark:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        Frequently Asked Questions
+      </h2>
+
+      <div class="space-y-4">
+        <!-- Original FAQs -->
+        <div class="rounded-xl border border-zinc-200 bg-zinc-50/50 dark:border-zinc-900 dark:bg-zinc-950/20 p-6 glow-card">
+          <h3 class="text-base font-semibold text-zinc-900 dark:text-white mb-2">How do I write guitar tabs using this online editor?</h3>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed text-pretty">
+            You can write tabs by using the interactive virtual guitar neck at the bottom of the workspace screen, or by typing directly using your keyboard! Click frets on any of the 6 strings on the neck to instantly insert fret numbers. Alternatively, use your arrow keys to navigate the cells and press numbers 0-9 to input notes manually.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-zinc-200 bg-zinc-50/50 dark:border-zinc-900 dark:bg-zinc-950/20 p-6 glow-card">
+          <h3 class="text-base font-semibold text-zinc-900 dark:text-white mb-2">Does it cost anything or require registration?</h3>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed text-pretty">
+            No! Guitar Tab Maker Online is 100% free and does not require account creation, logins, or software installation. Everything is optimized to run natively in your web browser.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-zinc-200 bg-zinc-50/50 dark:border-zinc-900 dark:bg-zinc-950/20 p-6 glow-card">
+          <h3 class="text-base font-semibold text-zinc-900 dark:text-white mb-2">Can I export my tabs as PDF or image files?</h3>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed text-pretty">
+            Yes! The application includes custom export utilities. Click 'Export PNG' to instantly compile and download a clean, high-resolution graphic score. Alternatively, use your browser's print function (Ctrl+P or Cmd+P) to format, preview, and print/save a perfectly scaled, professional A4 PDF sheet.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-zinc-200 bg-zinc-50/50 dark:border-zinc-900 dark:bg-zinc-950/20 p-6 glow-card">
+          <h3 class="text-base font-semibold text-zinc-900 dark:text-white mb-2">Are my songs saved automatically?</h3>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed text-pretty">
+            Yes! Every single adjustment, note, title, tuning, and lyric line is synchronized instantly to your browser's local storage database (localStorage). This means you can close your tab, shut down your computer, and return later without losing a single fret entry!
+          </p>
+        </div>
+
+        <!-- SEO Keyword FAQs -->
+        <div class="rounded-xl border border-zinc-200 bg-zinc-50/50 dark:border-zinc-900 dark:bg-zinc-950/20 p-6 glow-card">
+          <h3 class="text-base font-semibold text-zinc-900 dark:text-white mb-2">Is there a <strong>guitar tab maker online free</strong>?</h3>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed text-pretty">
+            Yes! Our <strong>free guitar tab creator</strong> is completely online and free to use. You can access our <strong>guitar tab maker online free</strong> of charge without any account creation or downloads.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-zinc-200 bg-zinc-50/50 dark:border-zinc-900 dark:bg-zinc-950/20 p-6 glow-card">
+          <h3 class="text-base font-semibold text-zinc-900 dark:text-white mb-2">Can I use this as a <strong>guitar tab maker from audio</strong> or <strong>guitar tab Generator from MP3</strong>?</h3>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed text-pretty">
+            Currently, our tool focuses on manual transcription and does not act as an automatic <strong>guitar tab maker from audio</strong> or <strong>guitar tab Generator from MP3</strong>. If you are looking for a <strong>guitar tab creator from audio</strong>, you will need a specialized transcription service. However, our manual editor is fast and easy to use once you figure out the notes!
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-zinc-200 bg-zinc-50/50 dark:border-zinc-900 dark:bg-zinc-950/20 p-6 glow-card">
+          <h3 class="text-base font-semibold text-zinc-900 dark:text-white mb-2">Does this <strong>guitar tab creator app</strong> allow exporting a <strong>guitar tab maker online pdf</strong>?</h3>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed text-pretty">
+            Yes, our <strong>guitar tab creator app</strong> features a robust export system. You can generate a <strong>guitar tab maker online pdf</strong> easily by using your browser's print function, creating clean, professional-looking scores.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-zinc-200 bg-zinc-50/50 dark:border-zinc-900 dark:bg-zinc-950/20 p-6 glow-card">
+          <h3 class="text-base font-semibold text-zinc-900 dark:text-white mb-2">Is there a <strong>guitar tab maker with playback</strong>?</h3>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed text-pretty">
+            Absolutely! Our tool is a fully featured <strong>guitar tab maker with playback</strong>. You can listen to the <strong>guitar tab online</strong> in real-time as you compose, using built-in high-quality synthesizers.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-zinc-200 bg-zinc-50/50 dark:border-zinc-900 dark:bg-zinc-950/20 p-6 glow-card">
+          <h3 class="text-base font-semibold text-zinc-900 dark:text-white mb-2">Do you use a <strong>guitar tab generator AI</strong> or <strong>guitar tab creator AI</strong>?</h3>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed text-pretty">
+            We prioritize giving musicians full control over their transcriptions, so we do not use a <strong>guitar tab generator AI</strong> or <strong>guitar tab creator AI</strong>. Our platform is designed for songwriters who want to manually craft their own tabs with precision.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-zinc-200 bg-zinc-50/50 dark:border-zinc-900 dark:bg-zinc-950/20 p-6 glow-card">
+          <h3 class="text-base font-semibold text-zinc-900 dark:text-white mb-2">Do you provide a <strong>guitar tab template</strong>?</h3>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed text-pretty">
+            Yes! When you open our workspace, you are greeted with a standard 6-string <strong>guitar tab template</strong> that is ready to be filled with your notes.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-zinc-200 bg-zinc-50/50 dark:border-zinc-900 dark:bg-zinc-950/20 p-6 glow-card">
+          <h3 class="text-base font-semibold text-zinc-900 dark:text-white mb-2">Is there a <strong>guitar tab creator free download</strong>?</h3>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed text-pretty">
+            There is no need for a <strong>guitar tab creator free download</strong>! Our tool is a web application, meaning it runs entirely in your browser without requiring you to download or install any heavy software.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-zinc-200 bg-zinc-50/50 dark:border-zinc-900 dark:bg-zinc-950/20 p-6 glow-card">
+          <h3 class="text-base font-semibold text-zinc-900 dark:text-white mb-2">Is this a <strong>public guitar tab creator</strong>?</h3>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed text-pretty">
+            Yes, this is a <strong>public guitar tab creator</strong> available to anyone with an internet connection. You can start creating your <strong>guitar tab online</strong> immediately with no paywalls or restrictions.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Additional Help block -->
+    <div class="mt-16 text-center">
+      <p class="text-xs text-zinc-600 dark:text-zinc-500 mb-4">Ready to start composing?</p>
+      <a 
+        href="/app" 
+        class="inline-flex h-10 items-center justify-center rounded-xl bg-zinc-900 text-white dark:bg-zinc-100 px-6 text-xs font-semibold dark:text-zinc-950 transition-all hover:bg-zinc-800 dark:hover:bg-white active:scale-95 shadow-sm dark:shadow-[0_0_20px_rgba(255,255,255,0.05)]"
+      >
+        Go to Editor Workspace
+      </a>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

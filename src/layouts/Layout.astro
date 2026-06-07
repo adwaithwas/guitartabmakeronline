@@ -1,0 +1,101 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+	canonicalPath?: string;
+	schemaJson?: string;
+}
+
+const {
+	title = 'Guitar Tab Maker Online | Free Guitar Tab Creator',
+	description = 'The ultimate free online guitar tab maker. Create guitar tabs online effortlessly with our frictionless web workspace. Write, play, and export guitar tabs without any downloads.',
+	canonicalPath = '',
+	schemaJson
+} = Astro.props;
+
+const canonicalUrl = `https://guitartabmakeronline.com${canonicalPath}`;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<!-- Theme inline script to prevent FOUC -->
+		<script is:inline>
+			(function() {
+				const theme = localStorage.getItem('theme');
+				if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+					document.documentElement.classList.add('dark');
+				} else {
+					document.documentElement.classList.remove('dark');
+				}
+			})();
+		</script>
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+		
+		<!-- SEO Primary tags -->
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalUrl} />
+		
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content="https://guitartabmakeronline.com/social-share.png" />
+		<meta property="og:site_name" content="Guitar Tab Maker Online" />
+		<meta property="og:locale" content="en_US" />
+
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content={canonicalUrl} />
+		<meta property="twitter:title" content={title} />
+		<meta property="twitter:description" content={description} />
+		<meta property="twitter:image" content="https://guitartabmakeronline.com/social-share.png" />
+
+		<!-- Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+		<!-- Custom JSON-LD Schema -->
+		{schemaJson && <script type="application/ld+json" set:html={schemaJson} />}
+
+		<!-- Default Organization/Website JSON-LD -->
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "WebSite",
+				"name": "Guitar Tab Maker Online",
+				"url": "https://guitartabmakeronline.com",
+				"potentialAction": {
+					"@type": "SearchAction",
+					"target": "https://guitartabmakeronline.com/search?q={search_term_string}",
+					"query-input": "required name=search_term_string"
+				}
+			}
+		</script>
+	</head>
+	<body class="selection:bg-zinc-800 selection:text-white dark:selection:bg-white dark:selection:text-black font-sans antialiased text-zinc-900 bg-zinc-50 dark:text-zinc-100 dark:bg-zinc-950 flex flex-col min-h-screen transition-colors duration-300">
+		<!-- Global Mesh Background Glows -->
+		<div class="mesh-bg no-print">
+			<div class="mesh-glow-1"></div>
+			<div class="mesh-glow-2"></div>
+		</div>
+		
+		<slot />
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+		--font-mono: 'JetBrains Mono', monospace;
+	}
+</style>

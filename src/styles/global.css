@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/* Make dark variant use a .dark class */
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-primary: #171717;
+  --color-on-primary: #ffffff;
+  --color-ink: #171717;
+  --color-body: #888888;
+  --color-mute: #666666;
+  --color-canvas: #ffffff;
+  --color-canvas-soft: #fafafa;
+  --color-canvas-dark: #050505;
+  --color-canvas-soft-dark: #0f0f11;
+  --color-canvas-soft-2-dark: #18181b;
+  --color-hairline: #ebebeb;
+  --color-hairline-dark: #1f1f23;
+  --color-link: #0070f3;
+  --color-link-deep: #0761d1;
+  
+  --font-sans: "Geist", "Inter", "system-ui", "-apple-system", "sans-serif";
+  --font-mono: "Geist Mono", "ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "monospace";
+  
+  --animate-pulse-glow: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  
+  @keyframes pulse-glow {
+    0%, 100% {
+      opacity: 0.15;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.3;
+      transform: scale(1.05);
+    }
+  }
+}
+
+/* Custom Base Styles */
+@layer base {
+  html, body {
+    background-color: #fafafa;
+    color: #18181b;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .dark html, .dark body {
+    background-color: var(--color-canvas-dark);
+    color: #f4f4f5;
+  }
+  
+  ::selection {
+    background-color: #27272a;
+    color: #fafafa;
+  }
+
+  .dark ::selection {
+    background-color: #f4f4f5;
+    color: #09090b;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f4f4f5;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d4d4d8;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #a1a1aa;
+  }
+
+  .dark ::-webkit-scrollbar-track {
+    background: #09090b;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: #27272a;
+  }
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: #3f3f46;
+  }
+}
+
+/* Premium Layout Elements */
+.mesh-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.mesh-glow-1 {
+  position: absolute;
+  top: -10%;
+  left: 20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0, 112, 243, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+  filter: blur(80px);
+  animation: var(--animate-pulse-glow);
+}
+
+.mesh-glow-2 {
+  position: absolute;
+  top: 30%;
+  right: 10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(121, 40, 202, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
+  filter: blur(80px);
+  animation: var(--animate-pulse-glow);
+  animation-delay: 1s;
+}
+
+.glow-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(12px);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.glow-card:hover {
+  border-color: rgba(0, 0, 0, 0.15);
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.02);
+}
+
+.dark .glow-card {
+  background: rgba(15, 15, 17, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dark .glow-card:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.02);
+}
+
+/* Print Utilities for PDF Export */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 12pt !important;
+  }
+  
+  /* Hide all non-essential UI chrome */
+  header, nav, footer, .no-print, button, .sidebar, .fretboard-container {
+    display: none !important;
+  }
+  
+  .print-area {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .tab-sheet {
+    background: white !important;
+    border: none !important;
+    color: black !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+
+  .tab-line {
+    border-color: #ccc !important;
+    color: black !important;
+  }
+
+  .tab-title {
+    color: black !important;
+    font-size: 24pt !important;
+    margin-bottom: 20px !important;
+  }
+}
